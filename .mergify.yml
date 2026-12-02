@@ -18,7 +18,7 @@ pull_request_rules:
     conditions:
       - base=master
       - author=scala-steward
-      - status-success=ci
+      - check-success=ci
       - "body~=(labels: library-update, semver-minor)|(labels: library-update, semver-patch)|(labels: sbt-plugin-update, semver-minor)|(labels: sbt-plugin-update, semver-patch)|(labels: scalafix-rule-update)|(labels: test-library-update)"
     actions:
       merge:
@@ -29,7 +29,7 @@ pull_request_rules:
       - label=mergify-merge
       - "#review-requested=0"
       - "#changes-requested-reviews-by=0"
-      - status-success=ci
+      - check-success=ci
     actions:
       merge:
         method: squash
